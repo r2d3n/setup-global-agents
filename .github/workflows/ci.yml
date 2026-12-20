@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ShellCheck
+        run: shellcheck setup-global-agents.sh tests/test.sh
+
+  test:
+    name: Test (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu (Bash)
+            os: ubuntu-latest
+            bash_bin: bash
+          - name: macOS (System Bash 3.2)
+            os: macos-latest
+            bash_bin: /bin/bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run test suite
+        env:
+          BASH_BIN: ${{ matrix.bash_bin }}
+        run: ${{ matrix.bash_bin }} tests/test.sh

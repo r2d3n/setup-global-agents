@@ -180,7 +180,7 @@ normalize_abs_path() {
         fi
         ;;
       *)
-        stack[$depth]="$part"
+        stack[depth]="$part"
         depth=$((depth + 1))
         ;;
     esac
@@ -193,7 +193,7 @@ normalize_abs_path() {
 
   i=0
   while [ "$i" -lt "$depth" ]; do
-    out="${out}/${stack[$i]}"
+    out="${out}/${stack[i]}"
     i=$((i + 1))
   done
   printf '%s\n' "$out"
